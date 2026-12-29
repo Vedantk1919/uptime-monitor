@@ -1,0 +1,11 @@
+{
+  "id": "https://quiet.example/",
+  "loadingExperience": {"initial_url": "https://quiet.example/"},
+  "lighthouseResult": {
+    "audits": {
+      "largest-contentful-paint": {"numericValue": 1800.2, "numericUnit": "millisecond"},
+      "cumulative-layout-shift": {"numericValue": 0, "numericUnit": "unitless"},
+      "total-blocking-time": {"numericValue": 90, "numericUnit": "millisecond"}
+    }
+  }
+}

@@ -1,0 +1,46 @@
+# Sites and limits. Secrets go in .env, not here.
+# After any change, check this file with:  .venv/bin/python -m monitor.config
+
+# To add a site, copy one block and change it.
+#   name    must be unique. It links a site to its history, so renaming starts a new one.
+#   checks  uptime, vitals, or both. Leave it out to get both.
+#   enabled set to false to pause a site. Leave it out for true.
+sites:
+  - name: Python
+    url: https://www.python.org
+    checks: [uptime, vitals]
+
+  - name: Wikipedia
+    url: https://www.wikipedia.org
+    checks: [uptime, vitals]
+
+  # Runs on this computer, so Google cannot reach it: uptime only.
+  - name: Local demo site
+    url: http://localhost:8050
+    checks: [uptime]
+
+uptime:
+  timeout_seconds: 10        # no answer in this time counts as a failure
+  failures_before_alert: 3   # failed checks in a row before an email
+
+vitals:
+  strategy: mobile           # mobile or desktop
+  timeout_seconds: 120       # PageSpeed runs a full page test, so it is slow
+
+  # Google's rating limits: up to "good" is Good, above "poor" is Poor,
+  # and anything between is Needs improvement.
+  ratings:
+    lcp_ms: {good: 2500, poor: 4000}
+    cls:    {good: 0.1,  poor: 0.25}
+    inp_ms: {good: 200,  poor: 500}    # real users
+    tbt_ms: {good: 200,  poor: 600}    # lab only
+
+  alerts:
+    checks_in_a_row: 2       # bad checks in a row before an email
+    baseline_checks: 7       # "normal" is the median of this many earlier checks
+    worse_by_percent: 20     # lab LCP, CLS and TBT: this much above normal is worse
+    # Lab changes smaller than this are ignored, even if the rules above match.
+    min_change:
+      lcp_ms: 200
+      cls: 0.02
+      tbt_ms: 50

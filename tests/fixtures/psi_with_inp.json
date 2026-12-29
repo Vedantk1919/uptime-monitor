@@ -1,0 +1,26 @@
+{
+  "id": "https://busy.example/",
+  "loadingExperience": {
+    "id": "https://busy.example/",
+    "metrics": {
+      "LARGEST_CONTENTFUL_PAINT_MS": {"percentile": 2100, "category": "FAST"},
+      "CUMULATIVE_LAYOUT_SHIFT_SCORE": {"percentile": 5, "category": "FAST"},
+      "INTERACTION_TO_NEXT_PAINT": {"percentile": 240, "category": "AVERAGE"}
+    },
+    "overall_category": "AVERAGE"
+  },
+  "originLoadingExperience": {
+    "id": "https://busy.example",
+    "metrics": {
+      "LARGEST_CONTENTFUL_PAINT_MS": {"percentile": 9999, "category": "SLOW"},
+      "INTERACTION_TO_NEXT_PAINT": {"percentile": 999, "category": "SLOW"}
+    }
+  },
+  "lighthouseResult": {
+    "audits": {
+      "largest-contentful-paint": {"numericValue": 3120.4567, "numericUnit": "millisecond"},
+      "cumulative-layout-shift": {"numericValue": 0.12345678, "numericUnit": "unitless"},
+      "total-blocking-time": {"numericValue": 310.5001, "numericUnit": "millisecond"}
+    }
+  }
+}

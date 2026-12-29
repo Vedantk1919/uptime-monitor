@@ -1,0 +1,7 @@
+[server]
+# Only this computer can open the dashboard.
+address = "localhost"
+headless = true
+
+[browser]
+gatherUsageStats = false

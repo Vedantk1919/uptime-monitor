@@ -1,0 +1,14 @@
+# Secrets - never commit these
+.env
+.env.*
+!.env.example
+
+# Created while running
+data/
+logs/
+dist/
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
